@@ -83,6 +83,10 @@ The repository includes Cursor marketplace and plugin manifests in [`.cursor-plu
 - 個人方案沒有 Refresh；要更新得先 Remove 再重新匯入。
 - 桌面 App 要用 ⌘Q 完全退出再開，才會讀到新值。
 
+### Nuphos GitHub Skill import
+
+Import [Hetzner Plugin](skills/hetzner-plugin/SKILL.md) from this repository. Its skill identifier is `hetzner-plugin`, so it can coexist with the built-in `hetzner` skill. Update any references to the previously imported custom skill to use `hetzner-plugin`. Importing the skill loads its instructions. Tool calls require a separate local stdio MCP connection using the existing `hetzner` server registration.
+
 ### Other MCP hosts
 
 Use the published-package stdio configuration in [`mcp.json`](mcp.json). It launches with `bun x` (not the separate `bunx` executable, which some package-manager shims break). The host must pass `HETZNER_API_TOKEN` in the server process environment. The server reads no local file (`~/.config/jurislm/plugin.env` and `JURISLM_PLUGIN_ENV` are no longer supported); when the variable is missing, empty, or an unsubstituted `${HETZNER_API_TOKEN}` placeholder, tool calls fail with a missing-token error. The server has no remote endpoint or OAuth flow.
