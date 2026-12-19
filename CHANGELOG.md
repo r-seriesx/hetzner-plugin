@@ -2,6 +2,13 @@
 
 This plugin starts from the `@jurislm/hetzner-mcp@1.5.0` capability baseline.
 
+## [3.0.3](https://github.com/r-seriesx/hetzner-plugin/compare/v3.0.2...v3.0.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* give Hetzner skill a distinct identifier ([2398e96](https://github.com/r-seriesx/hetzner-plugin/commit/2398e967f72c5ef6f0571b110472feab7634b24c))
+
 ## [3.0.2](https://github.com/r-seriesx/hetzner-plugin/compare/v3.0.1...v3.0.2) (2026-11-21)
 
 
