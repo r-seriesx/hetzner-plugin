@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import YAML from "yaml";
 
 type Json = Record<string, unknown>;
 const files = ["plugin.json", ".codex-plugin/plugin.json", ".cursor-plugin/marketplace.json", ".cursor-plugin/plugin.json", ".cursor-plugin/mcp.json", "mcp.json", ".mcp.json", ".mcp.json.example", ".app.json.example", "package.json"];
@@ -103,4 +104,15 @@ test("Cursor MCP must launch through bun x instead of the bunx shim", async () =
   });
   expect(result.code).not.toBe(0);
   expect(result.error).toContain("bun x");
+});
+
+test("ships Hetzner Plugin under a distinct skill identifier", async () => {
+  const path = "skills/hetzner-plugin/SKILL.md";
+  const skillPaths = [...new Bun.Glob("*/SKILL.md").scanSync("skills")];
+  expect(skillPaths).toEqual(["hetzner-plugin/SKILL.md"]);
+
+  const skill = await Bun.file(path).text();
+  const frontMatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/u.exec(skill);
+  expect(frontMatter).not.toBeNull();
+  expect(YAML.parse(frontMatter?.[1] ?? "")).toMatchObject({ name: "hetzner-plugin" });
 });
