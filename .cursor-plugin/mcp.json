@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "hetzner": {
+    "hetzner-plugin": {
       "command": "bun",
       "args": [
         "x",
