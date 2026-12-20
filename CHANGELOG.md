@@ -2,6 +2,14 @@
 
 This plugin starts from the `@jurislm/hetzner-mcp@1.5.0` capability baseline.
 
+## [3.0.4](https://github.com/r-seriesx/hetzner-plugin/compare/v3.0.3...v3.0.4) (2026-12-20)
+
+
+### Bug Fixes
+
+* **cursor:** display Hetzner Plugin in MCP and chat ([4c956a8](https://github.com/r-seriesx/hetzner-plugin/commit/4c956a8c875fa81e8b7c54a125c0cadde8fa17b9))
+* **cursor:** display Hetzner Plugin in MCP and chat ([7c9a51c](https://github.com/r-seriesx/hetzner-plugin/commit/7c9a51c4cf8ccf7ed5f61ee1e60fcae80fd76313))
+
 ## [3.0.3](https://github.com/r-seriesx/hetzner-plugin/compare/v3.0.2...v3.0.3) (2026-12-19)
 
 
