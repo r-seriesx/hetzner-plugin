@@ -41,7 +41,9 @@ const launchesWithBunX = (entry: Json) => entry.command === "bun" && (entry.args
 const cursorVariables = cursorPlugin.variables as Json | undefined;
 if (!cursorVariables || !("HETZNER_API_TOKEN" in ((cursorVariables.properties ?? {}) as Json))) throw new Error(".cursor-plugin/plugin.json must declare HETZNER_API_TOKEN in variables so Cursor hosts can pass it");
 if (cursorPlugin.mcpServers !== "./.cursor-plugin/mcp.json") throw new Error(".cursor-plugin/plugin.json must point mcpServers at ./.cursor-plugin/mcp.json");
-const cursorServer = (parsed[".cursor-plugin/mcp.json"].mcpServers as Json).hetzner as Json;
+const cursorServers = parsed[".cursor-plugin/mcp.json"].mcpServers as Record<string, Json>;
+if (!isDeepStrictEqual(Object.keys(cursorServers), ["hetzner-plugin"])) throw new Error(".cursor-plugin/mcp.json must register exactly one server named hetzner-plugin");
+const cursorServer = cursorServers["hetzner-plugin"];
 if (!launchesWithBunX(cursorServer) || !(cursorServer.args as string[]).includes("@jurislm/hetzner-plugin@latest")) throw new Error(".cursor-plugin/mcp.json must launch with bun x (the bunx shim is not portable)");
 if (!isDeepStrictEqual(cursorServer.env, { HETZNER_API_TOKEN: "${HETZNER_API_TOKEN}" })) throw new Error(".cursor-plugin/mcp.json must pass only HETZNER_API_TOKEN as the ${HETZNER_API_TOKEN} host placeholder");
 if (!launchesWithBunX(server)) throw new Error(".mcp.json must launch with bun x (the bunx shim is not portable)");

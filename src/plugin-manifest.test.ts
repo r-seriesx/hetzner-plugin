@@ -24,8 +24,8 @@ async function validate(change: (manifests: Record<string, Json>) => void) {
   }
 }
 
-function server(manifest: Json): Json {
-  return (manifest.mcpServers as Record<string, Json>).hetzner;
+function server(manifest: Json, name = "hetzner"): Json {
+  return (manifest.mcpServers as Record<string, Json>)[name];
 }
 
 test("native credential forwarding can differ from portable MCP fields", async () => {
@@ -89,9 +89,19 @@ test("Cursor plugin points at its own MCP config", async () => {
   expect(result.error).toContain(".cursor-plugin/mcp.json");
 });
 
+test.each([false, true])("Cursor MCP rejects the legacy registration (with new registration: %s)", async (keepNewRegistration) => {
+  const result = await validate((manifests) => {
+    const servers = manifests[".cursor-plugin/mcp.json"].mcpServers as Record<string, Json>;
+    servers.hetzner = servers["hetzner-plugin"];
+    if (!keepNewRegistration) delete servers["hetzner-plugin"];
+  });
+  expect(result.code).not.toBe(0);
+  expect(result.error).toContain("exactly one server named hetzner-plugin");
+});
+
 test("Cursor MCP passes the token only as a host placeholder", async () => {
   const result = await validate((manifests) => {
-    server(manifests[".cursor-plugin/mcp.json"]).env = { HETZNER_API_TOKEN: "fixture-token" };
+    server(manifests[".cursor-plugin/mcp.json"], "hetzner-plugin").env = { HETZNER_API_TOKEN: "fixture-token" };
   });
   expect(result.code).not.toBe(0);
   expect(result.error).toContain("${HETZNER_API_TOKEN}");
@@ -99,8 +109,8 @@ test("Cursor MCP passes the token only as a host placeholder", async () => {
 
 test("Cursor MCP must launch through bun x instead of the bunx shim", async () => {
   const result = await validate((manifests) => {
-    server(manifests[".cursor-plugin/mcp.json"]).command = "bunx";
-    server(manifests[".cursor-plugin/mcp.json"]).args = ["-y", "@jurislm/hetzner-plugin@latest"];
+    server(manifests[".cursor-plugin/mcp.json"], "hetzner-plugin").command = "bunx";
+    server(manifests[".cursor-plugin/mcp.json"], "hetzner-plugin").args = ["-y", "@jurislm/hetzner-plugin@latest"];
   });
   expect(result.code).not.toBe(0);
   expect(result.error).toContain("bun x");

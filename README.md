@@ -58,6 +58,8 @@ Check `codex mcp get hetzner`, then restart Codex and open a new chat. Verify ac
 
 The repository includes Cursor marketplace and plugin manifests in [`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json) and [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json). Add this repository as a marketplace in Cursor, then install `hetzner-plugin`. The Cursor plugin registers its MCP server from [`.cursor-plugin/mcp.json`](.cursor-plugin/mcp.json) and declares `HETZNER_API_TOKEN` as a setup variable, so Cursor passes the token entered on the dashboard at install time. The server reads only that value; when it is empty or still an unsubstituted `${HETZNER_API_TOKEN}` placeholder, tool calls fail with an error asking you to fill `HETZNER_API_TOKEN` in the Cursor dashboard plugin settings.
 
+Cursor registers this plugin's MCP as `hetzner-plugin`. Cursor versions with MCP display-name formatting show **Hetzner Plugin** in the MCP list and chat `@` menu. After updating the plugin, select the new entry in saved workflows that reference the old Cursor server ID `hetzner`, and review any server-specific approvals or enablement settings. The Codex and portable registrations still use `hetzner`.
+
 #### 在 Cursor 管理頁填寫安裝欄位
 
 外掛參數（`HETZNER_API_TOKEN`）改在 Cursor 管理頁 <https://cursor.com/dashboard/plugins> 的安裝欄位（Plugins → Configure）填寫。外掛不再讀取 `~/.config/jurislm/plugin.env` 或其他本機檔案；欄位為空或仍是未代入的 `${HETZNER_API_TOKEN}` 時，呼叫工具會回報「請到 Cursor 管理頁外掛設定填 HETZNER_API_TOKEN」。外掛只在 `.cursor-plugin/plugin.json` 的 `variables` 宣告變數名稱，不含任何值；Cursor 會把你填的值代入 `mcp.json` 裡對應的 `${VAR}` 佔位符。
